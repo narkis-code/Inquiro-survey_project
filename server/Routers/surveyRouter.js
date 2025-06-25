@@ -5,21 +5,20 @@ import * as surveyController from '../Controllers/surveyController.js';
 
 const myRouter=express.Router();
 
-myRouter.get('/', surveyController.getAllUSurveys);
 
-myRouter.get('/openSurveys', surveyController.getOpenSurveys);
+myRouter.get('/open', surveyController.getOpenSurveys);//v
 
-myRouter.get('/closedSurveys', surveyController.getClosedSurveys);
+myRouter.get('/closed', surveyController.getClosedSurveys);//v
 
-myRouter.get('/:id', surveyController.getSurveyByID);
+myRouter.get('/:id', surveyController.getSurveyByID);//V
 
-myRouter.get('/:menager_id', surveyController.getSurveyByID);
+myRouter.get('/manager/:manager_id', surveyController.getSurveyByManagerID);//v
 
-myRouter.post('/',surveyController.createSurvey);
+myRouter.get('/', surveyController.getAllUSurveys);//V
 
-myRouter.put('/:id',surveyController.updateSurvey);
+myRouter.put('/:id',surveyController.updateSurvey);//לא עובדדד
 
-myRouter.delete('/:id',surveyController.deleteSurvey);
+myRouter.delete('/:id',surveyController.deleteSurvey);//v
 
-
+myRouter.post('/',surveyController.createSurvey);//לא עובדדדד
 export default myRouter;

@@ -4,45 +4,43 @@ import * as questionSurveyModel from '../Models/questionSurveyModel.js';
 //יצירת סקר
 export async function createSurvey(req, res) {
   try {
-    //   אולי את התנאי הזה לעשות בולידציה? ועוד תנאים נוספים
-    // כמו הכותרת שלא יהי אותו הדבר למנהל של הסקר או שהמנהל של הסקר קיים וכו
-    if ("start_date" in req.body && "end_date" in req.body) {
-      const today = new Date();
-      if (req.body.start_date < today || req.body.end_date < today || req.body.start_date > req.body.end_date) {
-        res.status(401).json({ error: `Validation survey was failed: ' ${errors.join(', ')}` })
-      }
-      else {
-        const result = await surveyModel.createSurvey(req.body);
-        res.status(200).json(result)
-
-      }
-    }
-
+ //לבדוק בדיקת תקינות
+    // const errors = validateSurvey(req.body)
+    // if (errors.length > 0) {
+    //   res.status(401).json({ error: `Validation create survey was failed: ' ${errors.join(', ')}` })
+    // }
+    const result = await surveyModel.createSurvey(req.body);
+    res.status(201).json(result);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: 'Server error while fetching the survey' });
+    res.status(500).json({ error: 'Server error while creating the survey' });
   }
 }
-
 
 //עדכון 
 export async function updateSurvey(req, res) {
   try {
     //הולידציה לא כתובה
-    const errors = validateSurvey(req.body)
-    if (errors.length > 0) {
-      res.status(401).json({ error: `Validation survey was failed: ' ${errors.join(', ')}` })
-    }
-    {
-      const result = await surveyModel.updateSurvey(req.params.id, req.body);
-      res.status(200).json(result)
-    }
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: 'Server error while fetching the update survey' });
+    // const errors = validateSurvey(req.body)
+    // if (errors.length > 0) {
+    //   res.status(401).json({ error: `Validation survey was failed: ' ${errors.join(', ')}` })
+    // }
+   
+// console.log("Update Survey: id =", req.params.id, "manager_id =", req.params.manager_id);
+
+    const result = await surveyModel.updateSurvey(req.params.id,req.body);
+
+    // if (!result.updated) {
+    //   return res.status(404).json({ error: result.reason });
+    // }
+
+    res.status(200).json({ message: "Survey updated successfully" });
+  } 
+    catch (error) {
+    res.status(500).json({ error:`Server error while updating the survey ${error?.message || error}` });
+  }
   }
 
-}
 //קבלת פרטי סקר
 export async function getSurveyByID(req, res) {
   try {
@@ -51,12 +49,13 @@ export async function getSurveyByID(req, res) {
     res.status(200).json(survey);
   }
   catch (error) {
-    res.status(500).json({ error: `failed ${error}` });
+    res.status(500).json({ error: `failed ${error?.message || error}` });
   }
 }
 //קבלת כל הסקרים
 export async function getAllUSurveys(req, res) {
   try {
+    //?צריך להתייחס לעוד דברים
     const surveys = await surveyModel.getAllUSurveys();
     res.status(200).json(surveys);
 
@@ -66,9 +65,9 @@ export async function getAllUSurveys(req, res) {
   }
 }
 //קבלת כל הסקרים של מנהל מסויים
-export async function getSurveyByMenagerID(req, res) {
+export async function getSurveyByManagerID(req, res) {
   try {
-    const survey = await surveyModel.getSurvey({ menager_id: req.params.id });
+    const survey = await surveyModel.getSurvey({ manager_id: req.params.manager_id });
     res.status(200).json(survey);
   }
   catch (error) {
@@ -95,33 +94,34 @@ export async function getClosedSurveys(req, res) {
     res.status(500).json({ error: `failed ${error}` });
   }
 }
-//מחיקת סקר
+// מחיקת סקר
+////להשתמש ON DELETE CASCADE ?
 export async function deleteSurvey(req, res) {
-
   try {
-    //לבדוק אם הסקר קיים
-    const survey=surveyModel.getSurvey({id:req.params.id})
-    if(!survey)
-      res.status(500).json(survey);
-        // לבדוק כאן אם יש לסקר כבר מענה 
+    // בדיקת קיום הסקר
+    const survey = await surveyModel.getSurvey({ id: req.params.id });
 
-    else
-    {
-      // res.status(200).json(question);
-        const questions = await questionSurveyModel.getAllQuestionsInSurvey(req.params.id);
-        questions.forEach(question => {
-            const result = questionSurveyModel.deleteQuestion(question.id);
-            //לבדוק איך זה נראה במחלקה השם של הפונקציה
-        });
-      result = await surveyModel.deleteSurvey(req.params.id)
-      res.status(200).json(result)
-
+    if (!survey || survey.length === 0) {
+      return res.status(404).json({ error: 'Survey not found' });
     }
-  } catch (error) {
-    res.status(500).json({ error: `delete survey was faild ${error}` })
-  }
 
- 
+    // בדיקה אם יש לסקר שאלות
+   const questions = await questionSurveyModel.getAllQuestionsInSurvey(req.params.id);
+//נצרך? //להשתמש ON DELETE CASCADE ?
+    // מחיקת השאלות של הסקר
+    for (const question of questions) {
+      await questionSurveyModel.deleteQuestion(question.id,req.params.id);
+    }
+
+    // מחיקת הסקר עצמו
+    const result = await surveyModel.deleteSurvey(req.params.id);
+
+    return res.status(200).json({ message: 'Survey and its questions deleted', result });
+  } catch (error) {
+    console.error("Error deleting survey:", error);
+    res.status(500).json({ error: `Delete survey failed: ${error.message || error}` });
+  }
 }
+
 
 //????קבלת סקרים הכי חדשים

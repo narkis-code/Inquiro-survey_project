@@ -1,6 +1,9 @@
 import * as userModel from '../Models/usersModel.js';
 import * as userSurveyModel from '../Models/userSurveyModel.js';
 import { validateUser } from '../tools/validations.js';
+import { generateToken, verifyToken } from "../Middleware/outh.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 export async function getUserByID(req, res) {
     try {
@@ -24,7 +27,7 @@ export async function getUserByEmail(req, res) {
     }
 }
 
-export async function getUserByUserIdAndPassword(req, res) {
+export async function login(req, res) {
     try {
         const { userId, password } = req.body;
 
@@ -36,14 +39,19 @@ export async function getUserByUserIdAndPassword(req, res) {
         }
         console.log(user)
 
-        // const token = generateAccessToken(user.id);
+        // // const token = generateAccessToken(user.id);
 
-        res.status(200).json({
-            success: true,
-            message: 'Login successful',
-            // token: token,
-            user: user
-        });
+        // res.status(200).json({
+        //     success: true,
+        //     message: 'Login successful',
+        //     // token: token,
+        //     user: user
+        // });
+        const userWithoutPassword = { ...user };
+                delete userWithoutPassword.password;
+                let token = generateToken(userWithoutPassword);
+                userWithoutPassword.token = token;
+                res.json({ message: "Login successful", user: userWithoutPassword });
 
     } catch (error) {
         console.error(error);
@@ -54,7 +62,7 @@ export async function getUserByUserIdAndPassword(req, res) {
 
 export async function getAllUsers(req, res) {
     try {
-      console.log("in get all users")
+        console.log("in get all users")
         if (Object.keys(req.query).length > 0) {
             const users = await userModel.getUser(req.query);
             res.status(200).json(users);
@@ -70,23 +78,27 @@ export async function getAllUsers(req, res) {
 }
 
 
-export async function createUser(req, res) {
+export async function register(req, res) {
     try {
         const errors = validateUser(req.body)
         if (errors.length > 0) {
             res.status(401).json({ error: `Validation failed: ' ${errors.join(', ')}` })
         }
         else {
-            const user = await userModel.getUser('email', req.body.email);
-            if (user.length > 0) {
-                res.status(401).json({ error: 'This user already exist' })
-            }
-            else {
-                const result = await userModel.createUser(req.body);
-                res.status(200).json(result)
-                //כי'רירעי'רעבמהבע
-            }
+              const hashedPassword = await bcrypt.hash(password, 10);
+              const userToSave = {
+                name,
+                email,
+                phone,
+                city,
+                login_date: new Date().getTime(),
+                password: hashedPassword
+            };
+
+            const result = await userModel.createUser(userToSave);
+            res.status(200).json(result)
         }
+
 
     } catch (err) {
         console.error(err);
@@ -121,8 +133,8 @@ export async function deleteUser(req, res) {
             res.status(401).json("This user has surveys, he can not be deleted")
         }
         else {
-        result = await userModel.deleteUser(req.params.id)
-        res.status(200).json(result)
+            result = await userModel.deleteUser(req.params.id)
+            res.status(200).json(result)
         }
 
 

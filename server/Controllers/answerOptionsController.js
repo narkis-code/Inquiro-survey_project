@@ -1,3 +1,96 @@
+// import * as answerOptionsModel from '../Models/answerOptionsModel';
+// import * as questionSurveyModel from '../Models/questionSurveyModel';
+// import * as surveyModel from '../Models/surveyModel';
+// //קבלת אפשרות תשובה לשאלה
+// export async function getAnswerOptionByID(req, res) {
+//     try {
+//         console.log('in get answer_option by id')
+//         const answer_options = await answerOptionsModel.getAnswerOptionById({ id: req.params.id });
+//         res.status(200).json(answer_options);
+//     }
+//     catch (error) {
+//         res.status(500).json({ error: `failed ${error}` });
+//     }
+// }
+// //קבלת כל התשובות לשאלה בסקר
+// export async function getAnswerOptionByQuestionID(req, res) {
+//     try {
+//         const answer_options = await answerOptionsModel.getAnswerOptionByQuestionID(req.params.question_id);
+//         res.status(200).json(answer_options);
+//     }
+//     catch (error) {
+//         res.status(500).json({ error: `failed ${error}` });
+//     }
+// }
+// //בדיקה האם הסקר במצב טיוטה
+// async function isOnDraft(answerId, res) {
+//     try {
+//         const answer =await getAnswerOptionByID(answerId);
+//         if (!answer) {
+//             res.status(401).json({ error: `answer option is not exist` });
+//         }
+//         else {
+//             const question =await questionSurveyModel.getQuestionSurveyById(answer.question_id)
+//             if (!question) {
+//                 res.status(401).json({ error: `question is not exist` });
+//             }
+//             else {
+//                 const status = surveyModel.getStatus(question.survey_id)
+//                 if (status != "on-draft")
+//                     res.status(401).json({ error: `survey is not exist on draft` });
+//                 else {
+//                     return true;
+//                 }
+//             }
+
+
+
+//         }
+       
+//     }
+//     catch (error) {
+//         res.status(500).json({ error: `failed ${error}` });
+//     }
+// }
+// // מחיקת תשובה לשאלה בסקר-צריך רק אם לא התחילו לענות עליה
+// export async function deleteAnswerOption(req, res) {
+//     try {
+//         if (isOnDraft(req.params.id, res)) {
+//             const result = await answerOptionsModel.deleteAnswerOption(req.params.id);
+//             res.status(200).json(result);
+//         }
+//     }
+//     catch (error) {
+//         res.status(500).json({ error: `failed ${error}` });
+//     }
+// }
+
+
+// // עדכון תשובה לשאלה בסקר-רק אם לא התחילו לענות עליה
+// export async function updateAnswerOption(req, res) {
+//     try {
+//         if (isOnDraft(req.params.id, res)) {
+//             const result = await answerOptionsModel.updateAnswerOption(req.body);
+//             res.status(200).json(result);
+//         }
+//     }
+//     catch (error) {
+//         res.status(500).json({ error: `failed ${error}` });
+//     }
+// }
+
+// // ?יצירת תשובה לשאלה בסקר-רק אם הסקר עדיין ראיוי לעריכה- איך עושים את זה
+// export async function createAnswerOption(req, res) {
+//     try {
+//         if (isOnDraft(req.params.id, res)) {
+//             const result = await answerOptionsModel.createAnswerOption(req.body);
+//             res.status(200).json(result);
+//         }
+//     }
+//     catch (error) {
+//         res.status(500).json({ error: `failed ${error}` });
+//     }
+// }
 import * as answerOptionsModel from '../Models/answerOptionsModel.js';
 import * as questionSurveyModel from '../Models/questionSurveyModel.js';
 import * as surveyModel from '../Models/surveyModel.js';
@@ -79,6 +172,14 @@ export async function deleteAnswerOption(req, res) {
     }
 }
 
+export async function deleteAllAnswerOption(req, res) {
+    try {
+        const result = await answerOptionsModel.deleteAllAnswerOption(req.body.question_id);
+        return res.status(200).json({ deletedRows: result });
+    } catch (error) {
+        return res.status(500).json({ error: `failed ${error.message || error}` });
+    }
+}
 // עדכון תשובה לשאלה בסקר - רק אם לא התחילו לענות עליה
 export async function updateAnswerOption(req, res) {
     try {

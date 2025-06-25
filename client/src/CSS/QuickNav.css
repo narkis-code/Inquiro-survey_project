@@ -1,0 +1,45 @@
+.quick-nav {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: right;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s;
+}
+
+.quick-nav:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.quick-nav-text h3 {
+  font-size: 16px;
+  font-weight: bold;
+  color: #111827;
+  margin: 0 0 6px;
+}
+
+.quick-nav-text p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.quick-nav-button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: #ede9fe; /* purple-100 */
+  color: #7c3aed; /* purple-600 */
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.quick-nav-button:hover {
+  background: #ddd6fe; /* purple-200 */
+}

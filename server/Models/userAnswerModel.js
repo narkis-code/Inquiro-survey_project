@@ -17,8 +17,7 @@ export async function createUserAnswer(newAnswer) {
          ) VALUES (?,?)`,
             [
                 newAnswer.survey_id,
-                newAnswer.answer_option_id,
-             
+                newAnswer.answer_option_id
             ]
         );
         return result;
@@ -46,6 +45,11 @@ export async function updateUserAnswer(id, data) {
         throw err;
     }
 }
+
+
+
+
+
 // החזרת תשובה של משתמש
 //החזרת כל התשובות של משתמש
 //החזרת כל התשובות של שאלה מסויימת

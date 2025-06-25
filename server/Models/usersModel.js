@@ -95,17 +95,19 @@ export async function getAllUsers() {
 export async function getUserByUserIdAndPasswordM(userId, password) {
     const querySql = `SELECT * 
      FROM users u
-     JOIN user_passwords up 
+     JOIN passwords up 
      ON u.id = up.user_id 
      WHERE u.id = ? AND up.hashed_password = ?`;
     try {
-        const [rows] = await DB.query(querySql, [userId, password]);
+        const [rows] = await pool.query(querySql, [userId, password]);
         return rows.length > 0 ? rows[0] : null;
     } catch (err) {
         console.error('DB error:', err);
         throw err;
     }
 }
+
+
 
 
 

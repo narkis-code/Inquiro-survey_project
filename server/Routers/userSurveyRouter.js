@@ -1,19 +1,25 @@
 import express from 'express';
 
+
 import * as userSurveyRouter from '../Controllers/userSurveyController.js';
 
-//לתקן פה הכל!!!!
+
 const myRouter=express.Router();
 
-myRouter.get('/', userSurveyRouter.getAllUserSurves);
 
-myRouter.get('/:id', userSurveyRouter.getUserByID);
+myRouter.get('/', userSurveyRouter.getAllSurvey);//V
 
-myRouter.post('/',userSurveyRouter.createUser);
 
-myRouter.put('/:id',userSurveyRouter.updateUser);
+myRouter.post('/',userSurveyRouter.createUserInSurvey);//V
 
-myRouter.delete('/:id',userSurveyRouter.deleteUser);
+
+myRouter.get('/closed/', userSurveyRouter.getAllClosedSurveyCount);//V
+
+
+myRouter.put('/:user_id/:survey_id',userSurveyRouter.updateUserInSurvey);//V
+
+
+myRouter.delete('/:user_id/:survey_id', userSurveyRouter.deleteUserInSurvey);//V
 
 
 export default myRouter;

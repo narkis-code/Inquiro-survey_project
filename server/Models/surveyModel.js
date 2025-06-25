@@ -2,28 +2,27 @@ import pool from '../db.js'
 //יצירת סקר
 export async function createSurvey(newSurvey) {
     try {
+
         const [result] = await pool.query(
-            `INSERT INTO survey (
-         manager_id, subject, min_users,start_date,end_date, status
-         ) VALUES (?,?,?,?)`,
-            [
-                newSurvey.manager_id,
-                newSurvey.subject,
-                newSurvey.min_users,
-                newSurvey.start_date,
-                newSurvey.end_date,
-                newSurvey.status
-            ]
-        );
-        return result;
+  `INSERT INTO survey (
+    manager_id, subject, min_users, start_date, end_date, status
+  ) VALUES (?,?,?,?,?,?)`,
+  [
+    newSurvey.manager_id,
+    newSurvey.subject,
+    newSurvey.min_users,
+    newSurvey.start_date,
+    newSurvey.end_date,
+    newSurvey.status
+  ]
+);
+        return result; 
     }
     catch (err) {
         console.error("DB Error:", err.sqlMessage || err.message);
         throw err;
     }
 }
-
-
 
 //מחיקת סקר-למחוק את כל השאלות שלו!!!!!!!!!!!!!!!!!!!!!!!!!1
 export async function deleteSurvey(id) {
@@ -39,41 +38,83 @@ export async function deleteSurvey(id) {
         throw err;
     }
 }
-//עדכון סקר
 export async function updateSurvey(id, data) {
-    try {
-        const key = Object.keys(data)[0];
-        const value = Object.values(data)[0];
+  try {
+    console.log("Received data:", data);
 
-        const sql = `UPDATE survey SET ${key} = ? WHERE id = ? `;
-        const values = [value, id];
+    const forbiddenFields = ['id', 'manager_id'];
 
-        const [result] = await pool.query(sql, values);
-        return result;
+    // סינון שדות שאסור לעדכן
+    const updateData = {};
+    for (const key in data) {
+      if (!forbiddenFields.includes(key)) {
+        updateData[key] = data[key];
+      }
     }
-    catch (err) {
-        console.error("DB Error:", err.sqlMessage || err.message);
-        throw err;
+
+    const keys = Object.keys(updateData);
+    if (keys.length === 0) {
+      throw new Error("No valid fields provided for update");
     }
+
+    const setClauses = [];
+    const values = [];
+
+    keys.forEach(key => {
+      setClauses.push(`\`${key}\` = ?`);
+      if (key === 'start_date' || key === 'end_date') {
+        values.push(formatDateForSQL(updateData[key]));
+      } else {
+        values.push(updateData[key]);
+      }
+    });
+
+    // מוסיפים את התנאים ל־WHERE
+    values.push(id);
+
+    const sql = `UPDATE survey SET ${setClauses.join(', ')} WHERE id = ?`;
+
+    const [result] = await pool.query(sql, values);
+
+    return {
+      updated: result.affectedRows > 0,
+      reason: result.affectedRows === 0 ? "Survey not found or not owned by this manager" : undefined
+    };
+
+  } catch (err) {
+    console.error("DB Error:", err.sqlMessage || err.message);
+    throw err;
+  }
 }
+
+function formatDateForSQL(isoDate) {
+  if (!isoDate) return null;
+  return isoDate.split('T')[0];
+}
+
+
+
 //קבלת פרטי סקר+ סינונים
-export async function getSurvey(atr,val) {
+export async function getSurvey(filterObj) {
     try {
-  const conditions = atr.map(key => `${key} = ?`).join(' AND ');
+        const keys = Object.keys(filterObj);
+        const values = Object.values(filterObj);
+        const conditions = keys.map(key => `${key} = ?`).join(' AND ');
 
-  const [rows] = await pool.query(`
-    SELECT * 
-    FROM survey
-    WHERE ${conditions}
-  `, val);
+        const [rows] = await pool.query(`
+            SELECT * 
+            FROM survey
+            WHERE ${conditions}
+        `, values);
 
-  return rows;
+        return rows;
     }
     catch (err) {
         console.error("DB Error:", err.sqlMessage || err.message);
         throw err;
     }
 }
+
 //קבלת כל הסקרים
 export async function getAllUSurveys() {
     try {
@@ -133,7 +174,7 @@ export async function getClosedSurveys() {
     WHERE id=?
   `, survey_id);
 
-  return rows[0].status;
+  return rows;
     }
     catch (err) {
         console.error("DB Error:", err.sqlMessage || err.message);

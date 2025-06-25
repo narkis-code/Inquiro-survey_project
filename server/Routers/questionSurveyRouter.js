@@ -1,3 +1,4 @@
+
 import express from 'express';
 
 import * as questionSurveyController from '../Controllers/questionSurveyController.js';
@@ -5,17 +6,22 @@ import * as questionSurveyController from '../Controllers/questionSurveyControll
 
 const myRouter=express.Router();
 
-myRouter.get('/', questionSurveyController.getAllQuestionsSurvey);
+//שאלה מסוימת
+myRouter.get('/:id', questionSurveyController.getQuestionSurveyById);//V
 
-myRouter.get('/:id', questionSurveyController.getQuestionSurveyByID);
+// כל השאלות בסקר מסוים
+myRouter.get('/survey/:survey_id', questionSurveyController.getQuestionsSurveyBySurveyID);//V
 
-myRouter.get('/:survey_id', questionSurveyController.getQuestionsSurveyBySurveyID);
+//כל השאלות
+myRouter.get('/', questionSurveyController.getAllQuestionsSurvey);//V
 
-myRouter.post('/',questionSurveyController.createQuestionSurvey);
+//יצירה
+myRouter.post('/',questionSurveyController.createQuestionSurvey);//V
 
-myRouter.put('/:id',questionSurveyController.updateQuestionSurvey);
+//עדכון
+myRouter.put('/:id',questionSurveyController.updateQuestionSurvey);//V
 
-myRouter.delete('/:id',questionSurveyController.deleteQuestionSurvey);
-
+//מחיקה
+myRouter.delete('/:id/survey/:survey_id',questionSurveyController.deleteQuestionSurvey);//V
 
 export default myRouter;

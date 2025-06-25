@@ -11,7 +11,10 @@ const myRouter=express.Router();
 /*✅*/
 /*✅*/myRouter.get('/:email', userController.getUserByEmail);
 /*✅*/
-/*✅*/myRouter.post('/',userController.createUser);
+/*✅*/myRouter.post('/register',userController.register);
+
+      myRouter.post('/login',userController.login);
+
 /*✅*/
 /*✅*/myRouter.put('/:id',userController.updateUser);
 /*✅*/
