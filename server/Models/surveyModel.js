@@ -92,8 +92,6 @@ function formatDateForSQL(isoDate) {
   return isoDate.split('T')[0];
 }
 
-
-
 //קבלת פרטי סקר+ סינונים
 export async function getSurvey(filterObj) {
     try {
@@ -114,55 +112,127 @@ export async function getSurvey(filterObj) {
         throw err;
     }
 }
+//סטטוס
+//active פעיל
+//closed סגור
+//draft טיוטה
+//פונקציה אחת שמביאה את כל הסקרים לא טיוטה ומביאה את זה בשלבים.
+// `SELECT * 
+      //  FROM survey 
+      //  WHERE status != ? 
+      //  ORDER BY start_date DESC, id DESC 
+      //  LIMIT ? OFFSET ?`
+export async function getAllValidSurveys(limit, offset) {
+  try {
+     
+    const [surveys] = await pool.query(
+     `SELECT s.*, 
+      (
+      SELECT COUNT(*) 
+      FROM user_survey us 
+      WHERE us.survey_id = s.id AND us.end_date IS NOT NULL
+      ) AS answersCount
+      FROM survey s
+      WHERE s.status != ?
+      ORDER BY s.start_date DESC, s.id DESC LIMIT ? OFFSET ?`,
+      ["draft", limit, offset]
+    );
+      
+    return surveys;
 
-//קבלת כל הסקרים
-export async function getAllUSurveys() {
-    try {
-        const [rows] = await pool.query(`SELECT * FROM survey`)
-        return rows;
-    }
-    catch (err) {
-        console.error("DB Error:", err.sqlMessage || err.message);
-        throw err;
-    }
+  } catch (err) {
+    console.error("DB Error:", err.sqlMessage || err.message);
+    throw err;
+  }
 }
 
-//קבלת כל הסקרים הפתוחים
-export async function getOpenSurveys() {
-    try {
-      const [rows] = await pool.query(
-        `
-        SELECT * 
-        FROM survey
-        WHERE start_date <= CURDATE()
-          AND end_date >= CURDATE()
-        `
-      );
-  
-      return rows;
-    } catch (err) {
-      console.error("DB Error:", err.sqlMessage || err.message);
-      throw err;
-    }
+ // `SELECT * 
+      //  FROM survey 
+      //  WHERE manager_id= ?
+      //  ORDER BY start_date DESC, id DESC 
+      //  LIMIT ? OFFSET ?`
+export async function getSurveyByManagerID(manager_id,limit, offset) {
+  try {
+
+    const [surveys] = await pool.query(
+    ` SELECT s.*, 
+        (
+          SELECT COUNT(*) 
+          FROM user_survey us 
+          WHERE us.survey_id = s.id AND us.end_date IS NOT NULL
+        ) AS answersCount
+      FROM survey s
+      WHERE manager_id = ?
+      ORDER BY s.start_date DESC, s.id DESC
+      LIMIT ? OFFSET ?
+    `,
+      [manager_id, limit, offset]
+    );
+     
+    return surveys;
+
+  } catch (err) {
+    console.error("DB Error:", err.sqlMessage || err.message);
+    throw err;
   }
-  
-// קבלת הסקרים הסגורים
-export async function getClosedSurveys() {
-    try {
-      const [rows] = await pool.query(
-        `
-        SELECT * 
-        FROM survey
-        WHERE NOW() < start_date OR NOW() > end_date
-        `
-      );
-  
-      return rows;
-    } catch (err) {
-      console.error("DB Error:", err.sqlMessage || err.message);
-      throw err;
+}
+// פונקציה גמישה לספירת סקרים
+export async function countSurveys(onlyNonDraft=false) {
+  try {
+    let query = `SELECT COUNT(*) as count FROM survey`;
+   
+    // אם רוצים רק סקרים שאינם טיוטה
+    if (onlyNonDraft) {
+      query += ` WHERE  status != 'draft' ` ;
     }
+    const [result] = await pool.query(query);
+    return result[0].count;
+
+  } catch (err) {
+    console.error("DB Count Error:", err.sqlMessage || err.message);
+    throw err;
   }
+}
+
+//מביאה את כל הסקרים של מנהל
+//להפוך סקר לפעיל זה בתנאי שהתאריך סגירה יותר מהתאריך של היום
+
+// //קבלת כל הסקרים הפתוחים
+// export async function getOpenSurveys() {
+//     try {
+//       const [rows] = await pool.query(
+//         `
+//         SELECT * 
+//         FROM survey
+//         WHERE start_date <= CURDATE()
+//           AND end_date >= CURDATE()
+//         `
+//       );
+  
+//       return rows;
+//     } catch (err) {
+//       console.error("DB Error:", err.sqlMessage || err.message);
+//       throw err;
+//     }
+//   }
+  
+// // קבלת הסקרים הסגורים
+// export async function getClosedSurveys() {
+//     try {
+//       const [rows] = await pool.query(
+//         `
+//         SELECT * 
+//         FROM survey
+//         WHERE NOW() < start_date OR NOW() > end_date
+//         `
+//       );
+  
+//       return rows;
+//     } catch (err) {
+//       console.error("DB Error:", err.sqlMessage || err.message);
+//       throw err;
+//     }
+//   }
   //קבלת סטטוס סקר
 
   export async function getStatus(survey_id) {

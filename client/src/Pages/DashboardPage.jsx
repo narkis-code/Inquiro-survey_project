@@ -1,49 +1,44 @@
-import React from "react";
-import StatsGrid from "../Componnents/StatsGrid.jsx";
-import QuickNavGrid from "../Componnents/QuickNuvGrid.jsx";
+import React, { useState, useEffect } from "react";
 import SurveysList from "../Componnents/SurveyList.jsx";
-import "../CSS/DashboardPage.css"; // נוסיף CSS חיצוני
+import StatsCard from "../Componnents/StatCard.jsx";
+import QuickNav from "../Componnents/QuickNav.jsx";
+import { useFetch } from "../hooks/useFetch";
+import "../CSS/DashboardPage.css";
+import { Plus, BarChart3, Users, Zap,ClipboardList } from "lucide-react";
 
 export default function DashboardPage() {
-const stats = [
-    { title: "צפיות השבוע", number: "529" },
-    { title: "סך התגובות", number: "9" },
-    { title: "סקרים פעילים", number: "3" },
-    { title: "כלל הסקרים", number: "4" },
-  ];
 
-  const actions = [
-    { title1: "יצירת סקר חדש", title2: "צור סקר חדש במהירות ובקלות" },
-    { title1: "הסקרים שלי", title2: "נהל את כל הסקרים שלך" },
-    { title1: "תגובות מהירות", title2: "התחל עם תגובות מוכנות" },
-  ];
+  const [stats] = useFetch("dashboard-stats");
 
-  const surveys = [
-    {
-      title: "שלום",
-      description: "שקט ושלווה",
-      status: "פעיל",
-      answersCount: "2",
-      viewersCount: "17",
-      date: "יוני 17",
-    },
-    {
-      title: "סקר שביעות רצון",
-      description: "סקר לבדוק מה דעתכם על השירות",
-      status: "פעיל",
-      answersCount: "3",
-      viewersCount: "23",
-      date: "יוני 12",
-    },
-    {
-      title: "סקר הצעות חדשות",
-      description: "כיצד נוכל לשפר את השירות",
-      status: "פעיל",
-      answersCount: "4",
-      viewersCount: "10",
-      date: "יוני 10",
-    },
-  ];
+  const totalSurveys = stats?.totalSurveys || 0;//survey מחזיר את כמות הסקרים
+  const activeSurveys = stats?.activeSurveys || 0;//survey מחזיר את כמות הסקרים הפעילים
+  const totalResponses = stats?.totalResponses || 0;//usersurvey מחזיר את כל התגובות 
+  const totalUsers = stats?.totalUsers || 0;//user מחזיר את כל המשתמשים
+  const avgResponses = totalSurveys ? (totalResponses / totalSurveys).toFixed(1) : 0;
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [surveys, setSurveys] = useState([]);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalCountSurveys, setTotalCount] = useState(0);
+
+  const url = `surveys?page=${currentPage}`;
+  const [data] = useFetch(url);
+
+  useEffect(() => {
+    if (data) {
+      setSurveys(data.surveys || []);
+      setTotalPages(data.totalPages ?? 1);
+      setTotalCount(data.totalCountSurveys ?? 0);
+    }
+  }, [data]);
+
+  // פונקציה לעדכון עמוד
+  const handlePageChange = (newPage) => {
+    if (newPage >= 1 && newPage <= totalPages) {
+      setCurrentPage(newPage);
+    }
+  };
+
   return (
     <div className="dashboard-page">
       <header className="dashboard-header">
@@ -51,18 +46,66 @@ const stats = [
         <p>צרו ונהלו סקרים בקלות עם ממשק מתקדם ותובנות עמוקות</p>
       </header>
 
-      <section className="dashboard-stats">
-        <StatsGrid stats={stats} />
+      <section className="stats-container">
+        <StatsCard
+          title="סך כל הסקרים"
+          value={totalSurveys}
+          icon={BarChart3}
+          color="blue"
+        />
+        <StatsCard
+          title="סקרים פעילים"
+          value={activeSurveys}
+          icon={Zap}
+          color="green"
+          trend={`${Math.round((activeSurveys / (totalSurveys || 1)) * 100)}% מהסקרים`}
+        />
+        <StatsCard
+          title="סך התגובות"
+          value={totalResponses}
+          icon={Plus}
+          color="purple"
+          trend={`ממוצע ${avgResponses} לסקר`}
+        />
+        <StatsCard
+          title="סך לקוחות"
+          value={totalUsers}
+          icon={Users}
+          color="orange"
+        />
       </section>
 
-      <main className="dashboard-main">
-        <aside className="dashboard-quicknav">
-          <QuickNavGrid actions={actions} />
-        </aside>
-        <section className="dashboard-surveys">
-          <SurveysList surveys={surveys} />
+      <main className="dashboard-main-layout">
+        <section className="dashboard-surveys-column">
+          <SurveysList
+            surveys={surveys}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
+        </section>
+        <section className="dashboard-quick-nav-column">
+          <QuickNav
+            title="יצירה סקר חדש "
+            value="צרו סקר חדש במהירויות ובקלות"
+            icon={Plus}
+          />
+          <QuickNav
+            title="הסקרים שלי"
+            value="נהל את כל הסקרים שלך"
+            icon={ClipboardList}
+          />
+          <div className="tip-box">
+            <h3>💡 טיפ מהיר</h3>
+            <p>
+              השתמשו בשאלות מגוונות כמו בחירה מרובה, דירוג וטקסט חופשי כדי לקבל תובנות מעמיקות יותר
+            </p>
+          </div>
         </section>
       </main>
     </div>
   );
 }
+
+
+

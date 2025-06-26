@@ -2,24 +2,25 @@
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 16px;
-  padding: 24px;
+  padding: 16px 20px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   text-align: right;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   transition: box-shadow 0.2s;
 }
 
 .quick-nav:hover {
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
 .quick-nav-text h3 {
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 600;
   color: #111827;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 
 .quick-nav-text p {
@@ -28,18 +29,27 @@
   margin: 0;
 }
 
+/* כפתור עגול עם אייקון */
 .quick-nav-button {
   width: 40px;
   height: 40px;
-  border: none;
+  min-width: 40px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #ede9fe; /* purple-100 */
   color: #7c3aed; /* purple-600 */
   border-radius: 50%;
-  font-size: 20px;
+  border: none;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: 0.2s;
 }
 
 .quick-nav-button:hover {
   background: #ddd6fe; /* purple-200 */
+}
+
+body {
+  direction: rtl;
 }
