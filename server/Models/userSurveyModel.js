@@ -1,14 +1,6 @@
 import pool from '../db.js'
 
 
-// CREATE TABLE IF NOT EXISTS user_survey(
-//     user_id INT PRIMARY KEY,          
-//     survey_id INT,                    
-//     start_date DATE,
-//     end_date DATE,
-//     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-//     FOREIGN KEY (survey_id) REFERENCES survey(id) ON DELETE CASCADE
-// );
 //יוצר ענית סקר עי משתמש
 export async function createUserSurvey(userSurveyData) {
   try {
@@ -24,7 +16,7 @@ export async function createUserSurvey(userSurveyData) {
   }
 }
 //?????????
-export async function getAllSurvey() {
+export async function getAllUsersSurvey() {
   try {
     const query = `
       SELECT * FROM user_survey
@@ -64,9 +56,25 @@ try {
     }
 }
 
+//כמות תגובות של משתמש בסקרים
+export async function getAllClosedUserSurveyCountOfUser(user_id) {
+  try {
+    const query = `
+      SELECT COUNT(*) as count
+      FROM user_survey
+      WHERE end_date IS NOT NULL AND user_id = ?
+    `;
+
+    const [rows] = await pool.query(query,[user_id]);
+    return rows[0].count || 0;
+  } catch (err) {
+    console.error("DB Error:", err.sqlMessage || err.message);
+    throw err;
+  }
+}
 
 //כמות תגובות/סקרים שענו
-export async function getAllClosedSurveyCount() {
+export async function getAllClosedUserSurveyCount() {
   try {
     const query = `
       SELECT COUNT(*) as count

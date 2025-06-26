@@ -1,25 +1,126 @@
-.stat-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
+.stats-container {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1000px;
+  margin: 2rem auto;
+}
+.stats-card {
+  background: white;
   border-radius: 16px;
-  padding: 24px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06); /* יותר עומק */
+  padding: 1.75rem;
+  width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.stats-card:hover {
+  transform: translateY(-3px);
+}
+
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* צבעים שקופים */
+.icon-blue { background-color: rgba(59, 130, 246, 0.15); }
+.icon-green { background-color: rgba(34, 197, 94, 0.15); }
+.icon-purple { background-color: rgba(168, 85, 247, 0.15); }
+.icon-orange { background-color: rgba(249, 115, 22, 0.15); }
+
+.icon-inner {
+  width: 24px;
+  height: 24px;
+  color: #3b82f6;
+  z-index: 1;
+}
+
+.stats-info {
   text-align: right;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  transition: box-shadow 0.2s;
+  flex: 1;
 }
 
-.stat-card:hover {
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+.stats-title {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
 }
 
-.stat-card-title {
-  font-size: 14px;
-  color: #6b7280; /* gray-500 */
-  margin-bottom: 8px;
-}
-
-.stat-card-number {
-  font-size: 28px;
+.stats-value {
+  font-size: 1.5rem;
   font-weight: bold;
-  color: #111827; /* gray-900 */
+  color: #111827;
+}
+
+.stats-trend {
+  font-size: 0.75rem;
+  color: #10b981;
+}
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  justify-content: center;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  max-width: 1200px;
+}
+
+
+
+.stats-title {
+  font-size: 1rem; /* מעט יותר גדול */
+  font-weight: 600; /* יותר בולט */
+  color: #374151; /* אפור כהה – יותר ניגודיות */
+  margin-bottom: 0.25rem;
+}
+
+.stats-value {
+  font-size: 2rem; /* מספר גדול ומודגש */
+  font-weight: 700;
+  color: #111827;
+}
+
+.stats-trend {
+  font-size: 0.85rem;
+  color: #10b981;
+  font-weight: 500;
+}
+
+
+
+.stats-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+
+
+.icon-inner {
+  width: 24px;
+  height: 24px;
+  z-index: 1;
+}
+
+.icon-blue .icon-inner { color: #3b82f6; }
+.icon-green .icon-inner { color: #22c55e; }
+.icon-purple .icon-inner { color: #a855f7; }
+.icon-orange .icon-inner { color: #f97316; }
+
+
+.stats-title {
+  font-size: 1.1rem;      /* גדול יותר מבעבר */
+  font-weight: 700;       /* מודגש יותר */
+  color: #1f2937;         /* אפור כהה – ניגודיות גבוהה */
+  margin-bottom: 0.35rem; /* ריווח עדין מהמספר */
 }

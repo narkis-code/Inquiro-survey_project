@@ -1,26 +1,32 @@
 import React from "react";
 import "../CSS/SurveyCard.css";
 
-export default function SurveyCard({ title, description, status, answersCount, date, viewersCount }) {
+export default function SurveyCard({subject,status,answersCount,start_date }) {
+
+//חישוב תאריך התחלה
+ function formatDateHebrewShort(dateInput) {
+    const dateObj = new Date(dateInput);
+    const options = { day: 'numeric', month: 'long' };
+    return new Intl.DateTimeFormat('he-IL', options).format(dateObj);
+  }
+
   return (
     <div className="survey-card">
       <div className="survey-card-text">
-        <h3>{title}</h3>
-        <p>{description}</p>
+        <h3>{subject}</h3>
       </div>
 
       <div className="survey-card-info">
         <span className="survey-card-status">{status}</span>
 
         <div className="survey-card-buttons">
-          <button>תוצאות</button>
-          <button>צפייה 👁️</button>
+          <button>תוצאות 📶</button>
+          <button>קח חלק 👁️</button>
         </div>
 
         <div className="survey-card-meta">
-          <span>🗓️ {date}</span>
-          <span>• {answersCount} תגובות</span>
-          <span>• {viewersCount} צופים</span>
+          <span>🗓️  נוצר  {formatDateHebrewShort(start_date)} </span>
+          <span>  תגובות  {answersCount} </span>
         </div>
       </div>
     </div>
