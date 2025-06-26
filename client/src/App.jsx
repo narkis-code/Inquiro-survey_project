@@ -15,7 +15,7 @@ function App() {
         <BrowserRouter>
 
           <Routes>
-            <Route index element={<DashboardPage />} />
+            <Route index element={<Login />} />
             <Route path='login' element={<Login />} />
             <Route element={<DashboardPage />}>
               {/* <Route path='home' element={<ProtectedRoute><Home /></ProtectedRoute>} />

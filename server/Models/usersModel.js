@@ -91,17 +91,6 @@ export async function getAllUsers() {
         throw err;
     }
 }
-//כמות המשתמשים
-export async function getCountUsers() {
-    try {
-        const [rows] = await pool.query(`SELECT COUNT(*) AS count FROM users`)
-    return rows[0].count;
-    }
-    catch (err) {
-        console.error("DB Error:", err.sqlMessage || err.message);
-        throw err;
-    }
-}
 
 export async function getUserByUserIdAndPasswordM(userId, password) {
     const querySql = `SELECT * 

@@ -68,7 +68,3 @@
   gap: 6px;
   align-items: center;
 }
-.survey-card {
-  width: 100%; /* להבטיח מילוי רוחב מלא */
-  box-sizing: border-box; /* ש-padding ו-border לא יחרגו מהרוחב */
-}

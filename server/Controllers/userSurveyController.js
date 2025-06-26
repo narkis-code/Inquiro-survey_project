@@ -2,41 +2,6 @@ import * as userSurveyModel from '../Models/userSurveyModel.js';
 import { validateUserInSurvey } from '../tools/validations.js';
 
 
-//סך תגובות במערכת
-export async function getAllClosedUserSurveyCount(req, res) {
-    try {
-        const result = await userSurveyModel.getAllClosedUserSurveyCount();
-
-        res.status(200).json({ count: result });
-    } catch (error) {
-        res.status(500).json({ error: `getAllClosedUserSurveyCount was failed: ${error}` });
-    }
-}
-
-//סך תגובות של סקר מסויים
-// export async function getCountUserSurveyOfSurvey(req, res) {
-//     try {
-       
-//         const result = await userSurveyModel.getCountUserSurveyOfSurvey(req.params.survey_id);
-//         res.status(200).json({ count: result });  
-    
-//     } catch (error) {
-//         res.status(500).json({ error: `getCountUserSurveyOfSurvey was failed: ${error}` });
-//     }
-// }
-
-//סך תגובות של משתמש מסוים במערכת
-export async function getAllClosedUserSurveyCountOfUser(req, res) {
-    try {
-        
-        const result = await userSurveyModel.getAllClosedUserSurveyCountOfUser(req.params.user_id);
-        res.status(200).json({ count: result }); 
-    
-    } catch (error) {
-        res.status(500).json({ error: `getAllClosedUserSurveyCountOfUser was failed: ${error}` });
-    }
-}
-
 export async function createUserInSurvey(req, res) {
   try {    
     // const errors = validateUserInSurvey(req.body);
@@ -51,6 +16,7 @@ export async function createUserInSurvey(req, res) {
     res.status(500).json({ error: `Server error while fetching the user in survey ${error}` });
   }
 }
+
 
 //עדכון זמן סופי
 export async function updateUserInSurvey(req, res) {
@@ -76,7 +42,9 @@ export async function updateUserInSurvey(req, res) {
 
 }
 
+
 export async function deleteUserInSurvey(req, res) {
+
 
     try {
       //  Date now=Date.today;
@@ -91,6 +59,31 @@ export async function deleteUserInSurvey(req, res) {
         res.status(500).json({ error: `delete survey in user was faild ${error}` })
     }
 }
+
+
+//כפתור סך תגובות
+export async function getAllClosedSurveyCount(req, res) {
+    try {
+        const result = await userSurveyModel.getAllClosedSurveyCount();
+        res.status(200).json({ count: result });  // תחזירי אותו כ-object אם את רוצה מפתח בשם count
+    } catch (error) {
+        res.status(500).json({ error: `getAllClosedSurveyCount was failed: ${error}` });
+    }
+}
+
+
+
+
+// דוגמה לפונקציה הנכונה בקונטרולר
+export async function getAllSurvey(req, res) {
+    try {
+        const result = await userSurveyModel.getAllSurvey();
+        res.status(200).json(result);
+    } catch (error) {
+        res.status(500).json({ error: `getAllSurvey failed: ${error}` });
+    }
+}
+
 
 
 

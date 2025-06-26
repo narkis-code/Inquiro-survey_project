@@ -52,56 +52,28 @@ export async function getSurveyByID(req, res) {
     res.status(500).json({ error: `failed ${error?.message || error}` });
   }
 }
-//קבלת כל הסקרים שהם לא טיוטה בשלבים עבור המשתמש
- export async function getAllValidSurveys(req, res) {
+//קבלת כל הסקרים
+export async function getAllUSurveys(req, res) {
   try {
-    const limit = 4;
-    const page = parseInt(req.query.page) || 1; // אם לא נשלח page – נניח עמוד 1
-    const offset = (page - 1) * limit;
+    //?צריך להתייחס לעוד דברים
+    const surveys = await surveyModel.getAllUSurveys();
+    res.status(200).json(surveys);
 
-    const surveys = await surveyModel.getAllValidSurveys(limit,offset);
-  
-    if (page === 1) {
-      const totalCount = await surveyModel.countSurveys({ onlyNonDraft: true});
-      const totalPages = Math.ceil(totalCount / limit);
-      // מחזירים בעמוד הראשון גם את סך הדפים
-      res.status(200).json({ surveys, totalCount, totalPages });
-    } else {
-      // בעמודים אחרים מחזירים רק את הרשימה
-      res.status(200).json({ surveys });
-    }
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: `Server error while fetching the surveys ${error}` });
   }
 }
-//קבלת כל הסקרים של מנהל מסויי
+//קבלת כל הסקרים של מנהל מסויים
 export async function getSurveyByManagerID(req, res) {
   try {
-    const limit = 10;
-    const page = parseInt(req.query.page) || 1;
-    const offset = (page - 1) * limit;
-
-    const surveys = await surveyModel.getSurveyByManagerID(
-      req.params.manager_id,
-      limit,
-      offset
-    );
-
-    if (page === 1) {
-      const totalCount = await surveyModel.countSurveys({ managerId: req.params.manager_id });
-      const totalPages = Math.ceil(totalCount / limit);
-      // מחזירים בעמוד הראשון גם את סך הדפים
-      res.status(200).json({ surveys, totalCount, totalPages });
-    } else {
-      // בעמודים אחרים מחזירים רק את הרשימה
-      res.status(200).json({ surveys });
-    }
-  } catch (error) {
+    const survey = await surveyModel.getSurvey({ manager_id: req.params.manager_id });
+    res.status(200).json(survey);
+  }
+  catch (error) {
     res.status(500).json({ error: `failed ${error}` });
   }
 }
-
 // קבלת הסקרים הפתוחים
 export async function getOpenSurveys(req, res) {
   try {
@@ -112,7 +84,6 @@ export async function getOpenSurveys(req, res) {
     res.status(500).json({ error: `failed ${error}` });
   }
 }
-
 // קבלת הסקרים הסגורים
 export async function getClosedSurveys(req, res) {
   try {
@@ -123,7 +94,6 @@ export async function getClosedSurveys(req, res) {
     res.status(500).json({ error: `failed ${error}` });
   }
 }
-
 // מחיקת סקר
 ////להשתמש ON DELETE CASCADE ?
 export async function deleteSurvey(req, res) {
