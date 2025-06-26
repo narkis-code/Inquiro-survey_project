@@ -1,0 +1,164 @@
+/* רקע כללי */
+.survey-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #f8fafc, #ffffff, #f5f3ff);
+  padding: 1.5rem;
+  font-family: sans-serif;
+}
+
+/* טוען סקר */
+.survey-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* כרטיס הסקר */
+.survey-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+/* כותרת שאלה */
+.question-text {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  text-align: right;
+}
+
+/* מידע על שאלה */
+.question-meta {
+  color: #9333ea;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  text-align: right;
+}
+
+/* אפשרויות שאלה */
+.question-options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.question-options li {
+  margin-bottom: 0.5rem;
+}
+.question-options label {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  cursor: pointer;
+  background-color: #f9fafb;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s;
+}
+.question-options label:hover {
+  background-color: #f3f4f6;
+}
+
+/* טקסט חופשי */
+.question-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  direction: rtl;
+  text-align: right;
+}
+
+/* כוכבים */
+.rating-stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.star {
+  font-size: 2rem;
+  cursor: pointer;
+  color: #d1d5db;
+  transition: transform 0.2s;
+}
+.star:hover {
+  transform: scale(1.2);
+}
+.star.active {
+  color: #facc15;
+}
+
+/* נווט בין שאלות */
+.survey-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+.survey-nav button {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  background: linear-gradient(to right, #9333ea, #3b82f6);
+  color: white;
+  transition: background 0.2s;
+}
+.survey-nav button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* פס התקדמות */
+.survey-progress {
+  margin-bottom: 1.5rem;
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+.progress-bar {
+  height: 0.5rem;
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.progress-bar > div {
+  height: 100%;
+  background: linear-gradient(to right, #9333ea, #3b82f6);
+}
+
+/* עמוד תודה */
+.survey-completed {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(to bottom right, #f8fafc, #ffffff, #f5f3ff);
+}
+.completion-box {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+}
+.completion-box h2 {
+  font-size: 1.75rem;
+  color: #1f2937;
+}
+.completion-box p {
+  color: #4b5563;
+  margin-top: 1rem;
+}

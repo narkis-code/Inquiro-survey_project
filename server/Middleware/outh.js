@@ -8,7 +8,6 @@ export function verifyToken(req, res, next) {
     try {
         const decoded = jwt.verify(token, secretKey);
         req.userId = decoded.userId;
-        req.role = decoded.role;
         req.email = decoded.email;
         // console.log("decoded.email:", decoded.email);
         // console.log("decoded.role:", decoded.role);
