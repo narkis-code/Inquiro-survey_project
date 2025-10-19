@@ -6,11 +6,12 @@ import fs from 'fs/promises';
 
 dotenv.config();
 
+
 const pool = mysql.createPool({
-  host:process.env.MYSQL_HOST,
-  user:process.env.MYSQL_USER,
-  password:process.env.MYSQL_PASSWORD,
-  database:process.env.MYSQL_DATABASE
+  host:process.env.MYSQL_HOST||'127.0.0.1',
+  user:process.env.MYSQL_USER||'root',
+  password:process.env.MYSQL_PASSWORD ||'schoolnarkis',
+  database:process.env.MYSQL_DATABASE ||'project_survey'
 });
 // async function initializeDB() {
 

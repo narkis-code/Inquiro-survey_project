@@ -1,33 +1,35 @@
-import { useState, createContext } from 'react'
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import DashboardPage from "./Pages/DashboardPage";
-import Login from "./Login.jsx";
-import { LogIn } from 'lucide-react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import DashboardPage from './Pages/DashboardPage';
+import Login from './Pages/Login.jsx';
+import Register from './Pages/Register.jsx';
+import TakeSurvey from './Pages/TakeSurvey.jsx';
+import NotFound from './Pages/NotFound.jsx';
+import SurveyResults from './Pages/SurveyResults.jsx';
+import MySurveys from './Pages/MySurveys.jsx';
+import CreateSurvey from './Pages/CreateSurvey.jsx';
+import AppLayout from "./Componnents/AppLayout";
+// import CreateSurvey from './Pages/CreateSurvey.jsx';
 
-export const AuthContext = createContext(null);
 function App() {
-  const [token, setToken] = useState(JSON.parse(localStorage.getItem('token')));
-  const changeToken = (updateToken) => { setToken(updateToken) }
   return (
-    <>
-      <AuthContext.Provider value={{ token, changeToken }}>
-        
-        <BrowserRouter>
 
-          <Routes>
-            <Route index element={<DashboardPage />} />
-            <Route path='login' element={<Login />} />
-            <Route element={<DashboardPage />}>
-              {/* <Route path='home' element={<ProtectedRoute><Home /></ProtectedRoute>} />
-              <Route path='info' element={<ProtectedRoute><Info /></ProtectedRoute>} />
-              <Route path='posts' element={<ProtectedRoute><Posts /></ProtectedRoute>} />
-              <Route path='todos' element={<ProtectedRoute><Todos /></ProtectedRoute>} /> */}
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </AuthContext.Provider>
-    </>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route index element={<Login />} />
+        <Route path='login' element={<Login />} />
+        <Route path='register' element={<Register />} />
+        <Route path='takeSurvey/:id' element={<TakeSurvey />} />
+        <Route element={<AppLayout />}>
+          <Route path='/home' element={<DashboardPage />} />
+          <Route path='/surveyresults/:id' element={<SurveyResults />} />
+          <Route path='/mysurveys' element={<MySurveys />} />
+          <Route path='/createsurvey' element={<CreateSurvey />} />
+        </Route>
+        <Route path='*' element={<NotFound />} />
+
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

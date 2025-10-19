@@ -1,46 +1,22 @@
 import pool from '../db.js'
-// CREATE TABLE IF NOT EXISTS user_answer (
-//     id INT AUTO_INCREMENT PRIMARY KEY,          
-//     survey_id INT,                              
-//     answer_option_id INT,                       
 
-//     FOREIGN KEY (survey_id) REFERENCES survey(id) ON DELETE CASCADE,
-//     FOREIGN KEY (answer_option_id) REFERENCES answer_option(id) ON DELETE CASCADE
-// );
 
-//יצירת תשובה של משתמש
-export async function createUserAnswer(newAnswer) {
+
+export async function createUserAnswers(userAnswers) {
     try {
+        if (!Array.isArray(userAnswers) || userAnswers.length === 0) {
+            throw new Error("No answers provided");
+        }
+
+        const values = userAnswers.map(ans => [ans.question_id, ans.answer_id]);
+        console.log(values)
         const [result] = await pool.query(
-        `INSERT INTO user_answer(
-         survey_id, answer_option_id
-         ) VALUES (?,?)`,
-            [
-                newAnswer.survey_id,
-                newAnswer.answer_option_id
-            ]
+            `INSERT INTO user_answer (question_id, answer_option_id) VALUES ?`,
+            [values]
         );
+
         return result;
-    }
-    catch (err) {
-        console.error("DB Error:", err.sqlMessage || err.message);
-        throw err;
-    }
-}
-
-//עדכון תשובה של משתמש
-export async function updateUserAnswer(id, data) {
-    try {
-        const key = Object.keys(data)[0];
-        const value = Object.values(data)[0];
-
-        const sql = `UPDATE survey SET ${key} = ? WHERE id = ? `;
-        const values = [value, id];
-
-        const [result] = await pool.query(sql, values);
-        return result;
-    }
-    catch (err) {
+    } catch (err) {
         console.error("DB Error:", err.sqlMessage || err.message);
         throw err;
     }
@@ -50,8 +26,36 @@ export async function updateUserAnswer(id, data) {
 
 
 
-// החזרת תשובה של משתמש
-//החזרת כל התשובות של משתמש
-//החזרת כל התשובות של שאלה מסויימת
-//החזרת כל התשובות
-//מחיקת תשובה של משתמש
+
+
+// החזרת תשובה לפי id
+export async function getUserAnswerById(id) {
+  const [rows] = await pool.query('SELECT * FROM user_answer WHERE id = ?', [id]);
+  return rows[0];
+}
+
+// החזרת כל התשובות של משתמש
+export async function getUserAnswersByUserId(user_id) {
+  const [rows] = await pool.query('SELECT * FROM user_answer WHERE user_id = ?', [user_id]);
+  return rows;
+}
+
+// החזרת כל התשובות לשאלה מסוימת
+export async function getAnswersByQuestionId(question_id) {
+  const [rows] = await pool.query('SELECT * FROM user_answer WHERE question_id = ?', [question_id]);
+  return rows;
+}
+
+// החזרת כל התשובות
+export async function getAllUserAnswers() {
+  const [rows] = await pool.query('SELECT * FROM user_answer');
+  return rows;
+}
+
+// מחיקת תשובה לפי id
+export async function deleteUserAnswerById(id) {
+  const [result] = await pool.query('DELETE FROM user_answer WHERE id = ?', [id]);
+  return result;
+}
+
+

@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useFetch,fetchFromServer } from "../hooks/useFetch.js";
+import { Link } from "react-router-dom";
 import { validateUser } from "../../../server/tools/validations.js";
 
 export default function RegisterForm() {
@@ -8,7 +9,6 @@ export default function RegisterForm() {
   const navigate = useNavigate();
   const [errorMsg, setErrorMsg] = useState([]);
 
-  // רפרנסים לכל שדה בטופס
   const nameRef = useRef();
   const emailRef = useRef();
   const phoneRef = useRef();
@@ -16,24 +16,19 @@ export default function RegisterForm() {
   const passwordRef = useRef();
   const verifyPasswordRef = useRef();
 
-  useEffect(() => localStorage.clear(), []);
+  useEffect(() => {localStorage.clear(), []; window.history.pushState(null, "", window.location.href);});
 
   async function handleSubmit(e) {
     e.preventDefault();
     setErrorMsg([]);
-  //  const now = new Date().toISOString().split("T")[0]; // "2025-06-25"
-
-    // קבלת הערכים מה־refs
     const formData = {
       name: nameRef.current.value,
       email: emailRef.current.value,
       phone: phoneRef.current.value,
       city: cityRef.current.value,
-      login_date: new Date(),
       password: passwordRef.current.value,
       verifypassword: verifyPasswordRef.current.value,
     };
-
     const errors = validateUser(formData);
 
     if (formData.password !== formData.verifypassword) {
@@ -44,18 +39,19 @@ export default function RegisterForm() {
       setErrorMsg(errors);
       return;
     }
-
     try {
       delete formData.verifypassword;
-      const data = await fetchFromServer(`http://localhost:3000/users/register`,'POST', formData)
+      const data = await fetchFromServer(`users/register`,'POST', formData)
       if (!data || data.length === 0) {
         setErrorMsg([{ message: "User not found, please sign in" }]);
       } else {
-        localStorage.setItem("token", data.user.token);
-        navigate(`/users/${data[0].id}`);
+        localStorage.setItem("token", data.token);
+        navigate(`/home`);
       }
     } catch (error) {
-      setErrorMsg([{ message: error.message }]);
+      if(error.status===400)
+        
+      alert(error.message);
     }
   }
 
@@ -120,6 +116,10 @@ export default function RegisterForm() {
         </div>
 
         <button type="submit" style={styles.button}>Register</button>
+
+          <p style={styles.registerLink}>
+          Don't have an account? <Link to="/login" style={styles.link}>Login here</Link>
+        </p>
       </form>
     </div>
   );

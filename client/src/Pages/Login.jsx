@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useFetch,fetchFromServer } from "../hooks/useFetch.js";
+import { useFetch, fetchFromServer } from "../hooks/useFetch.js";
 
 export default function Login() {
   const [loginParameters, setLoginParameters] = useState({ email: "", password: "" });
@@ -10,7 +10,7 @@ export default function Login() {
   const navigate = useNavigate();
   const { fetchData } = useFetch();
 
-  useEffect(() => localStorage.clear(), []);
+  useEffect(() => { localStorage.clear(), []; window.history.pushState(null, "", window.location.href); });
 
   function validationChecking() {
     let isValid = true;
@@ -32,17 +32,21 @@ export default function Login() {
     if (!validationChecking()) return;
 
     try {
-      const data = await fetchFromServer("http://localhost:3000/users/login", "POST", loginParameters);
+      debugger
+      const data = await fetchFromServer("users/login", "POST", loginParameters);
       if (!data || data.length === 0) {
         setErrorMsg("User not found, please register");
       } else {
-        localStorage.setItem("token", data.user.token);
+        console.log("DATA FROM SERVER:", data);
+        localStorage.setItem("token", data.token);
         delete data.user.token;
-        localStorage.setItem("currentUser", data.user);
-        // navigate(`/users/${data.user.id}`);
+        navigate(`/home`);
       }
     } catch (error) {
-      setErrorMsg("Failed to login. Please try again.",error);
+      if (error.status === 400)
+        alert("שם משתמש או הסיסמא שגויים");
+      else
+        alert("קרתה שגיאה בהתחברות אנא נסה שנית")
     }
   }
 

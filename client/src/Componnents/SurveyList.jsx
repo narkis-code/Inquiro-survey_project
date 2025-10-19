@@ -1,11 +1,23 @@
 import React from "react";
 import SurveyCard from "./SurveyCard";
+import { Link, useNavigate } from "react-router-dom";
 import "../CSS/SurveyList.css";
+
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-export default function SurveysList({surveys,currentPage,totalPages,onPageChange}) 
-{
+export default function SurveysList({ surveys, currentPage, totalPages, onPageChange }) {
+
+const navigate = useNavigate();
+  const handleTake = (survey) => {
+          navigate(`/takeSurvey/${survey.id}`);
+
+  }
+  const handleResult = (survey) => {
+          navigate(`/surveyresults/${survey.id}`);
+
+  }
+
   return (
     <div className="space-y-4">
       <h2 className="text-xl font-bold text-gray-900">הסקרים החדשים</h2>
@@ -13,7 +25,9 @@ export default function SurveysList({surveys,currentPage,totalPages,onPageChange
         {surveys.length === 0 ? (
           <p>אין סקרים להצגה</p>
         ) : (
-          surveys.map((survey) => <SurveyCard key={survey.id} {...survey} />)
+          surveys.map((survey) => (<SurveyCard key={survey.id} {...survey} handleTake={() => handleTake(survey) }  handleResult={() => handleResult(survey)}
+          />
+          ))
         )}
       </div>
 

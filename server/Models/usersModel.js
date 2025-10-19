@@ -17,7 +17,11 @@ export async function createUser(newUser) {
         );
         const [resultPassword] = await pool.query(`INSERT INTO passwords (user_id, password_hash)
         VALUES(?,?)`, [result.insertId, newUser.password])
-        return result;
+        delete newUser.password
+        newUser.id=result.insertId
+        console.log(result)
+        console.log(newUser)
+        return newUser;
     }
     catch (err) {
         console.error("DB Error:", err.sqlMessage || err.message);
@@ -91,7 +95,23 @@ export async function getAllUsers() {
         throw err;
     }
 }
-//כמות המשתמשים
+
+export async function getUserByUserIdAndPassword(email, password) {
+    const querySql = `SELECT * 
+     FROM users u
+     JOIN passwords up 
+     ON u.id = up.user_id 
+     WHERE u.email= ? AND up.password_hash = ?`;
+    try {
+        const [rows] = await pool.query(querySql, [email, password]);
+        console.log(rows)
+        return rows.length > 0 ? rows[0] : null;
+    } catch (err) {
+        console.error('DB error:', err);
+        throw err;
+    }
+}
+
 export async function getCountUsers() {
     try {
         const [rows] = await pool.query(`SELECT COUNT(*) AS count FROM users`)
@@ -102,23 +122,6 @@ export async function getCountUsers() {
         throw err;
     }
 }
-
-export async function getUserByUserIdAndPasswordM(userId, password) {
-    const querySql = `SELECT * 
-     FROM users u
-     JOIN passwords up 
-     ON u.id = up.user_id 
-     WHERE u.id = ? AND up.hashed_password = ?`;
-    try {
-        const [rows] = await pool.query(querySql, [userId, password]);
-        return rows.length > 0 ? rows[0] : null;
-    } catch (err) {
-        console.error('DB error:', err);
-        throw err;
-    }
-}
-
-
 
 
 

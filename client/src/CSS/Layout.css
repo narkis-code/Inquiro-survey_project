@@ -1,0 +1,139 @@
+/* Reset בסיסי */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  /* overflow: hidden; */
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* מיכל כולל */
+.app-container {
+  display: flex;
+  flex-direction: row-reverse; /* תפריט מימין */
+  height: 100vh;
+  width: 100vw;
+  /* overflow: hidden; */
+}
+
+/* Sidebar קבוע בצד ימין */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  background-color: #ffffff;
+  border-left: 1px solid #e2e8f0;
+  transition: width 0.3s ease;
+  display: flex;
+  flex-direction: column;
+    padding-bottom: 1rem; /* רווח מלמטה */
+
+  padding: 1rem 0.5rem;
+  z-index: 1000;
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.expanded {
+  width: 240px;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+/* תוכן עיקרי – זז שמאלה לפי רוחב התפריט */
+.main-content {
+  flex-grow: 1;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 2rem;
+  background-color: #f8f9fb;
+  transition: margin-right 0.3s ease;
+  margin-right: 240px; /* מתאים ל-expanded */
+}
+
+.sidebar.collapsed + .main-content {
+  margin-right: 70px;
+}
+
+/* כפתור פתיחה/סגירה */
+.toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #555;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background-color: #f1f5f9;
+}
+
+/* קישורים */
+.nav-links {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #1f2937;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.nav-link svg {
+  flex-shrink: 0;
+}
+
+.nav-link:hover {
+  background-color: #f3f4f6;
+}
+
+.nav-link.active {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* התנתקות */
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: none;
+  background: none;
+  color: #dc2626;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.logout-btn:hover {
+  background-color: #fee2e2;
+}
+
+/* טקסטים */
+.nav-link span,
+.logout-btn span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

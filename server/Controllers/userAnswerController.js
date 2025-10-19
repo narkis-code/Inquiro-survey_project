@@ -1,24 +1,25 @@
 import * as userAnswerModel from '../Models/userAnswerModel.js';
-import * as questionSurveyModel from '../Models/questionSurveyModel.js';
-import * as surveyModel from '../Models/surveyModel.js';
+
+import * as userSurveyModel from '../Models/userSurveyModel.js';
+import * as surveyModel from '../Models/userSurveyModel.js';
+import {formatDateToMySQL}  from '../tools/date.js'
+
 //הוספת תשובה של משתמש 
-export async function createUserAnswer(req, res) {
+export async function createUserAnswers(req, res) {
     try {
-        const [questionId, surveyId] = req.body;
-        if (!questionId || !surveyId) {
+
+        if (!req.body.userAnswers || !req.body.surveyId) {
             return res.status(400).json({ error: "Missing question_id in request body" });
         }
 
-        // const draftOk = await isOnDraft(questionId);
 
-        const result = await userAnswerModel.createUserAnswer(req.body);
-        if (!result) {
-            return res.status(400).json({ error: "Max answers limit reached" });
-        }
+        await userAnswerModel.createUserAnswers(req.body.userAnswers);
+        await userSurveyModel.updateUserSurvey(req.id,req.body.surveyId,formatDateToMySQL(new Date()))
 
-        return res.status(200).json(result);
+        return res.status(200).json("נתונים נשמרו בהצלחה");
     } catch (error) {
-        return res.status(400).json({ error: error.message || "Failed" });
+        console.log(error)
+        return res.status(500).json({ error: error.message || "Failed" });
     }
 }
 //מחיקה תשובה של משתמש
@@ -38,10 +39,10 @@ export async function deleteUserAnswer(req, res) {
 // עדכון תשובה של משתמש
 export async function updateUserAnswer(req, res) {
     try {
-        // const draftOk = await isOnDraft(req.params.id);
-        if (!draftOk) {
-            return res.status(400).json({ error: "Survey is not on draft" });
-        }
+        //  const isdraf = await surveyModel.getStatus(req.query.surveyId);
+        // if (isdraf!='druf') {
+        //     return res.status(400).json({ error: "Survey is not on draft" });
+        // }
         const result = await userAnswerModel.updateUserAnswer(req.params.id, req.body);
         return res.status(200).json(result);
     } catch (error) {
@@ -88,16 +89,6 @@ export async function getUserAnswerByID(req, res) {
 
 
 
-
-// export async function deleteAllAnswerOption(req, res) {
-//     try {
-//         const result = await answerOptionsModel.deleteAllAnswerOption(req.body.question_id);
-//         return res.status(200).json({ deletedRows: result });
-//     } catch (error) {
-//         return res.status(500).json({ error: `failed ${error.message || error}` });
-//     }
-// }
-// עדכון תשובה לשאלה בסקר - רק אם לא התחילו לענות עליה
 
 
 

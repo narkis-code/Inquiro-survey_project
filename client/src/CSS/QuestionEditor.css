@@ -1,0 +1,199 @@
+/* עיצוב לכרטיס שאלה */
+.question-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  background: white;
+  margin-bottom: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.question-card:hover {
+  border-color: #a78bfa; /* סגול בהיר */
+}
+
+/* פריסה אופקית */
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.question-index {
+  background-color: #ede9fe;
+  color: #7c3aed;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.checkbox-container label {
+  font-size: 14px;
+  color: #4b5563;
+  user-select: none;
+}
+
+/* כפתור הסרה */
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: #dc2626;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  padding: 0 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.remove-btn:hover {
+  background-color: #fee2e2;
+}
+
+/* טקסט ואלמנטים */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #374151;
+  text-align: right;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  box-sizing: border-box;
+  text-align: right;
+  background: white;
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 4px #8b5cf6aa;
+}
+
+/* אפשרויות תשובה */
+.options-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.option-row input[type="text"] {
+  flex-grow: 1;
+}
+
+.option-remove-btn {
+  background: transparent;
+  border: none;
+  color: #dc2626;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 0 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.option-remove-btn:hover {
+  background-color: #fee2e2;
+}
+
+/* כפתור הוספת אפשרות */
+.add-option-btn {
+  background-color: transparent;
+  border: 1.5px solid #8b5cf6;
+  color: #8b5cf6;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.add-option-btn:hover {
+  background-color: #8b5cf6;
+  color: white;
+}
+
+/* פריסה דו-עמודית */
+.grid-2-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.question-card.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+}
+
+.question-card.disabled input,
+.question-card.disabled button:not(.edit-btn):not(.remove-btn) {
+  pointer-events: none;
+  user-select: none;
+  background-color: #f0f0f0;
+  color: #888;
+  border-color: #ccc;
+}
+
+/* כפתור עריכה */
+.edit-btn {
+  margin-left: 8px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #2563eb; /* כחול חזק */
+  font-weight: bold;
+  transition: color 0.2s ease;
+}
+
+.edit-btn:hover {
+  color: #1e40af;
+}
+
+/* כפתור מחיקה */
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: #dc2626; /* אדום חזק */
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  padding: 0 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.remove-btn:hover {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}

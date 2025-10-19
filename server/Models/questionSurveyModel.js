@@ -1,12 +1,6 @@
 import pool from '../db.js';
 
-// CREATE TABLE IF NOT EXISTS question_survey (
-//     id INT AUTO_INCREMENT PRIMARY KEY,
-//     survey_id INT,
-//     description VARCHAR(255),
-//     required BOOLEAN NOT NULL DEFAULT FALSE,
-//     FOREIGN KEY (survey_id) REFERENCES survey(id) ON DELETE CASCADE
-// );
+
 
 //יוצר שאלה
 export async function createQuestion(questionData) {
@@ -79,4 +73,3 @@ try {
         throw err;
     }
 }
-

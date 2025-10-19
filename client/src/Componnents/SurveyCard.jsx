@@ -1,7 +1,7 @@
 import React from "react";
 import "../CSS/SurveyCard.css";
 
-export default function SurveyCard({subject,status,answersCount,start_date, handleTake }) {
+export default function SurveyCard({subject,status,answersCount,start_date, handleTake,handleResult }) {
 
 //חישוב תאריך התחלה
  function formatDateHebrewShort(dateInput) {
@@ -20,8 +20,8 @@ export default function SurveyCard({subject,status,answersCount,start_date, hand
         <span className="survey-card-status">{status}</span>
 
         <div className="survey-card-buttons">
-          <button>תוצאות 📶</button>
-          <button onClick={handleTake}>קח חלק 👁️</button>
+          <button onClick={handleResult}>תוצאות 📶</button>
+          {status!="closed"&& <button onClick={handleTake}>קח חלק 👁️</button>}
         </div>
 
         <div className="survey-card-meta">

@@ -1,13 +1,13 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import SurveysList from "../Componnents/SurveyList.jsx";
 import StatsCard from "../Componnents/StatCard.jsx";
 import QuickNav from "../Componnents/QuickNav.jsx";
 import { useFetch } from "../hooks/useFetch";
 import "../CSS/DashboardPage.css";
-import { Plus, BarChart3, Users, Zap,ClipboardList } from "lucide-react";
+import { Plus, BarChart3, Users, Zap, ClipboardList } from "lucide-react";
 
 export default function DashboardPage() {
-
+  const firstLoadRef = useRef(true);
   const [stats] = useFetch("dashboard-stats");
 
   const totalSurveys = stats?.totalSurveys || 0;//survey מחזיר את כמות הסקרים
@@ -27,8 +27,12 @@ export default function DashboardPage() {
   useEffect(() => {
     if (data) {
       setSurveys(data.surveys || []);
+      if (firstLoadRef.current) {
+      // רק בפעם הראשונה מעדכנים טווח עמודים וסך
       setTotalPages(data.totalPages ?? 1);
       setTotalCount(data.totalCountSurveys ?? 0);
+      firstLoadRef.current = false;
+    }
     }
   }, [data]);
 
